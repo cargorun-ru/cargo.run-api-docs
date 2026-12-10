@@ -75,7 +75,8 @@ const descriptionOverrides = new Map(Object.entries({
   "IntegrationBidListModel.estimatedDuration": "Оставшееся время до расчётного прибытия на момент ответа, формат `d.hh:mm:ss`. Равно нулю, если ETA уже прошло; отсутствует при отсутствии `estimatedEnterDate`. Не участвует в `$filter` и `$orderby`.",
   "IntegrationBidPointModel.type": "Тип операции в точке. Допустимы `LoadPoint`, `UnloadPoint` и `LoadUnloadPoint`.",
   "IntegrationBidPointModel.externalId": "Идентификатор точки в партнёрском сервисе. Числовой ID передавайте строкой, например `12345`; отдельного числового идентификатора точки в API нет.",
-  "IntegrationBidPointModel.client": "Участник операции в точке: для `LoadPoint` — грузоотправитель, для `UnloadPoint` — грузополучатель. Не заменяет заказчика перевозки `bid.counterparty`.",
+  "IntegrationBidPointModel.client": "Один участник операции в точке: для `LoadPoint` — грузоотправитель, для `UnloadPoint` — грузополучатель. Свободная строка, не связанная со справочником контрагентов. Если участников несколько, поле можно не передавать, а их наименования и инструкции указать в `comment`. Не заменяет заказчика перевозки `bid.counterparty`.",
+  "IntegrationBidPointModel.comment": "Комментарий к точке, доступный водителю. Используйте для перечисления нескольких грузоотправителей или грузополучателей, контактов и инструкций, которые нельзя выразить единственным полем `client`.",
   "IntegrationBidListPointModel.externalId": "Идентификатор точки в партнёрском сервисе. Тип всегда `string`; числовой ID возвращается как строка.",
   "IntegrationDriverModel.fullName": "ФИО одной строкой. CARGO.RUN разделяет его на фамилию, имя и отчество. Если заполнено, отдельные части ФИО не учитываются.",
   "IntegrationDriverModel.firstName": "Имя. Не учитывается, если заполнено `fullName`.",
@@ -119,6 +120,7 @@ const constraintOverrides = new Map(Object.entries({
   "IntegrationBidEditModel.clientBidNumber": "max length: `256`",
   "IntegrationBidEditModel.price": "min: `0`; max: `9999999999`",
   "IntegrationBidPointModel.externalId": "max length: `72`",
+  "IntegrationBidPointModel.client": "max length: `256`",
   "IntegrationBidPointModel.comment": "max length: `8092`",
   "IntegrationDriverModel.fullName": "max length: `256`",
   "TraveledRouteFixedAtPartModel.coordinate": "min items: `2`; max items: `2`"

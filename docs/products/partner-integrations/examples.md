@@ -84,6 +84,15 @@ Idempotency-Key: write-order-2471970-v1
                   }
                 },
                 {
+                  "externalId": "POINT-LOAD-UNLOAD-1",
+                  "type": "LoadUnloadPoint",
+                  "comment": "Погрузка: ООО Ромашка. Выгрузка: ООО Альфа и ООО Бета. Контакты и инструкции: перед прибытием позвонить ответственному на точке.",
+                  "planEnterDate": "2026-10-08T15:00:00",
+                  "geozone": {
+                    "address": "Нижний Новгород, улица Примерная, 3"
+                  }
+                },
+                {
                   "externalId": "POINT-UNLOAD-1",
                   "type": "UnloadPoint",
                   "client": "ООО Грузополучатель",
