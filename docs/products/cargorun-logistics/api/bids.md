@@ -731,17 +731,7 @@ GET /api/bids/GetListForExternal
 
 # 5. Получение связанных данных
 
-## 5.1. Связанные документы
-
-```http
-GET /api/bids/getbiddocumentassignmentsforbid
-```
-
-Возвращает связанные документы (внешние файлы) по заявке.
-
----
-
-## 5.2. Данные по точкам заявки
+## 5.1. Данные по точкам заявки
 
 Изменение точек выполняется:
 
@@ -749,7 +739,7 @@ GET /api/bids/getbiddocumentassignmentsforbid
 - через `/patch` — но с передачей **всего массива `bidPoints`**.
 
 
-## 5.3. Получение данных по перецепкам в заявке
+## 5.2. Получение данных по перецепкам в заявке
 
 ```http
 GET /api/truckingbids/gettrailerreplacements
