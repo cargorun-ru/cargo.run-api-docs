@@ -15,7 +15,6 @@ const schemas = document.components?.schemas ?? {};
 // contains operation-specific validation rules and string enum serialization.
 const requiredOverrides = new Map([
   ["ClientCredentialsTokenModel", new Set(["grantType", "clientId", "clientSecret"])],
-  ["CreateIntegrationOrganizationContext", new Set(["name", "inn"])],
   ["ApplyBidFromIntegrationContext", new Set(["bid", "inn"])],
   ["IntegrationBidEditModel", new Set(["bidPoints", "cargos", "car", "driver"])],
   ["IntegrationCounterpartyModel", new Set(["name", "inn"])],
@@ -28,6 +27,7 @@ const requiredOverrides = new Map([
 ]);
 
 const optionalOverrides = new Map([
+  ["CreateIntegrationOrganizationContext", new Set(["name", "inn"])],
   ["IntegrationBidEditModel", new Set(["id"])]
 ]);
 
@@ -56,6 +56,8 @@ const descriptionOverrides = new Map(Object.entries({
   "ClientCredentialsTokenModel.grantType": "Тип выдачи токена. Передавайте фиксированное значение `client_credentials`.",
   "ClientCredentialsTokenModel.clientId": "Идентификатор интеграционного клиента, выданный CARGO.RUN.",
   "ClientCredentialsTokenModel.clientSecret": "Секрет интеграционного клиента, выданный CARGO.RUN.",
+  "CreateIntegrationOrganizationContext.name": "Название организации. Если поле пропущено при создании организации по ИНН, названием становится ИНН.",
+  "CreateIntegrationOrganizationContext.inn": "ИНН для поиска или создания организации. Без ИНН метод использует общую техническую организацию.",
   "IntegrationBidEditModel.bidPoints": "Точки маршрута: минимум одна точка погрузки и одна точка выгрузки. CARGO.RUN сортирует точки по `planEnterDate`.",
   "IntegrationBidEditModel.id": "Внутренний идентификатор заявки CARGO.RUN. Не указывается при создании; сохраняйте его из ответа и передавайте при обновлении. Если одновременно передан `externalId` и по нему найдена заявка, найденный ID имеет приоритет. Если `id` после этого не определён, возможен поиск по `externalPlatformOrderId`.",
   "IntegrationBidEditModel.externalId": "Идентификатор заявки в партнёрском сервисе. Не гарантируется уникальность.",
